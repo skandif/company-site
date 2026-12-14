@@ -179,7 +179,9 @@
             <label for="f-msg">문의 내용 *</label>
             <textarea id="f-msg" name="message" placeholder="프로젝트 배경, 보유 데이터, 목표 등을 자유롭게 적어주세요." required></textarea>
           </div>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
           <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">문의 보내기 <span class="arr" aria-hidden="true">→</span></button>
+          <p id="form-status" role="status" aria-live="polite" style="margin-top:14px;font-size:14.5px;line-height:1.6;min-height:1.6em"></p>
         </form>
       </div>
     </div>
@@ -237,6 +239,9 @@
   document.getElementById("inquiry-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
+    var btn = f.querySelector("button[type=submit]");
+    var status = document.getElementById("form-status");
+    if (f._honey.value) return;
     var subject = "[프로젝트 문의] " + f.topic.value + " / " + f.name.value + (f.company.value ? " (" + f.company.value + ")" : "");
     var body =
       "성함: " + f.name.value + "\n" +
@@ -245,7 +250,31 @@
       "연락처: " + (f.phone.value || "-") + "\n" +
       "문의 분야: " + f.topic.value + "\n\n" +
       f.message.value;
-    location.href = "mailto:ssh@dataguru.co.kr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    var setStatus = function (msg, ok) { status.textContent = msg; status.style.color = ok ? "#2dd9ff" : "#ff8a8a"; };
+
+    btn.disabled = true;
+    setStatus("보내는 중입니다...", true);
+    fetch("https://formsubmit.co/ajax/ssh@dataguru.co.kr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: subject, _template: "table", _captcha: "false",
+        "성함": f.name.value, "회사/기관": f.company.value || "-", email: f.email.value,
+        "연락처": f.phone.value || "-", "문의 분야": f.topic.value, "문의 내용": f.message.value
+      })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (String(d.success) !== "true") throw new Error(d.message || "send failed");
+        f.reset();
+        setStatus("문의가 접수되었습니다. 확인 후 회신드리겠습니다.", true);
+      })
+      .catch(function () {
+        // 발송 서비스 장애 시 입력 내용이 사라지지 않도록 메일 프로그램으로 넘김
+        setStatus("전송에 실패했습니다. 메일 프로그램으로 연결합니다. 열리지 않으면 ssh@dataguru.co.kr로 직접 보내 주세요.", false);
+        location.href = "mailto:ssh@dataguru.co.kr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      })
+      .finally(function () { btn.disabled = false; });
   });
 </script>
 </body>
