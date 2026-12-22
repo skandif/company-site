@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>디구루(DGURU) | Technology | 자체 개발 AI 솔루션 5종</title>
-  <meta name="description" content="디구루의 5대 AI 솔루션: AI Servor, InsightFinder, DocVec, PredictOps, DataForge. 디지털 트윈부터 RAG, MLOps, 노코드 EDA까지." />
+  <meta name="description" content="디구루가 자체 개발한 AI 솔루션 5종: ConveyDx, GrindOpt, DocVec, EviCase, PredictOpt. 설비 예지정비, 내부망 지식 AI, 경보 관제, 예측 분석." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="디구루 DGURU" />
   <meta property="og:title" content="디구루(DGURU) Technology | 자체 개발 AI 솔루션 5종" />
-  <meta property="og:description" content="노코드 EDA, 물리·AI 디지털 트윈, 온프레미스 RAG, MLOps 예측 시뮬레이션. 현장에서 태어난 솔루션." />
+  <meta property="og:description" content="컨베이어 예지정비, 연삭기 진동 모니터링, 내부망 지식 AI, 경보 근거 관제, 예측 분석 시뮬레이션." />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060f1f'/%3E%3Ctext x='32' y='45' font-family='Arial' font-size='38' font-weight='700' fill='%234d8dff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,48 +20,42 @@
   <noscript><style>.reveal{opacity:1;transform:none}.material-symbols-outlined{opacity:1}</style></noscript>
   <style>
     .page-hero { min-height: 62svh; }
-    .sol-block { padding: clamp(64px, 8vw, 100px) 0; border-top: 1px solid var(--line); position: relative; }
+    .sol-nav { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 40px; }
+    .sol-nav a { border: 1px solid var(--line-strong); border-radius: 12px; padding: 16px 18px; background: rgba(6, 15, 31, 0.6); transition: border-color 0.2s, background 0.2s; }
+    .sol-nav a:hover { border-color: var(--blue); background: var(--surface-hover); }
+    .sol-nav b { display: block; font-family: var(--font-display); font-size: 19px; color: var(--text-0); }
+    .sol-nav span { display: block; margin-top: 2px; font-size: 13.5px; color: var(--text-1); }
+    .sol-block { padding: clamp(64px, 8vw, 100px) 0; border-top: 1px solid var(--line); position: relative; scroll-margin-top: 64px; }
     .sol-block.alt { background: rgba(6, 15, 31, 0.45); }
-    .sol-head { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sol-grid { display: grid; grid-template-columns: 62fr 38fr; gap: 28px 56px; align-items: start; }
+    .sol-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; }
     .sol-icon {
-      width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
-      background: linear-gradient(140deg, rgba(77,141,255,0.22), rgba(45,217,255,0.1));
-      border: 1px solid rgba(77,141,255,0.3);
+      width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; flex: none;
+      background: rgba(77, 141, 255, 0.14); border: 1px solid rgba(77, 141, 255, 0.3);
     }
-    .sol-num {
-      font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.2em;
-      color: var(--cyan); border: 1px solid rgba(45,217,255,0.3); border-radius: 8px; padding: 6px 12px;
-    }
-    .sol-name { font-family: var(--font-display); font-size: 44px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-    .sol-cat { font-size: 15px; color: var(--text-2); font-family: var(--font-mono); letter-spacing: 0.06em; }
-    .sol-tagline { font-size: 21px; color: var(--text-0); font-weight: 600; margin: 10px 0 14px; }
-    .sol-desc { color: var(--text-1); max-width: 760px; }
-    .sol-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; margin-top: 44px; align-items: start; }
-    .metric-panel {
-      border-radius: var(--radius); border: 1px solid var(--line);
-      background: linear-gradient(160deg, rgba(148,180,255,0.06), rgba(148,180,255,0.015));
-      padding: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px;
-    }
-    .metric-panel .m { padding: 16px 4px; border-bottom: 1px dashed rgba(148,180,255,0.1); }
-    .metric-panel .m:nth-last-child(-n+2) { border-bottom: none; }
-    .metric-panel .v { font-family: var(--font-display); font-size: 27px; font-weight: 700; color: var(--cyan); letter-spacing: -0.02em; line-height: 1.2; }
-    .metric-panel .k { font-size: 12.5px; color: var(--text-2); margin-top: 4px; line-height: 1.45; }
-    .feature-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; margin-top: 22px; }
-    .feature-cols li { position: relative; display: block; padding: 8px 0 8px 22px; color: var(--text-1); font-size: 14.5px; }
-    .feature-cols li::before { content: "▸"; color: var(--cyan); font-size: 12px; position: absolute; left: 0; top: 10px; }
-    .feature-cols li b { color: var(--text-0); font-weight: 600; }
+    .sol-name { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+    .sol-cat { font-size: 15px; color: var(--text-1); margin-top: 4px; }
+    .sol-tagline { font-size: 21px; line-height: 1.5; color: var(--text-0); font-weight: 600; margin: 0 0 12px; }
+    .sol-desc { color: var(--text-1); }
+    .sol-features { margin-top: 24px; border-top: 1px solid var(--line); }
+    .sol-features li { display: grid; grid-template-columns: 168px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--text-1); font-size: 14.5px; line-height: 1.6; }
+    .sol-features li b { color: var(--text-0); font-weight: 600; }
+    .cover { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); transition: border-color 0.2s; }
+    .cover:hover { border-color: var(--blue); }
+    .cover img { display: block; width: 100%; height: auto; }
+    .brochure-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .brochure-actions .btn { padding: 4px 14px; font-size: 13px; line-height: 1.6; }
+    .brochure-meta { font-size: 13px; color: var(--text-1); margin-left: auto; }
     /* responsive */
+    @media (max-width: 1080px) { .sol-nav { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 900px) {
-      .sol-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
-      .sol-name { font-size: clamp(30px, 7vw, 44px); }
-      .feature-cols { grid-template-columns: 1fr; }
+      .sol-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sol-name { font-size: clamp(30px, 7vw, 40px); }
       .sol-tagline { font-size: 18px; }
+      .brochure-actions .btn { padding: 9px 16px; }
     }
-    @media (max-width: 480px) {
-      .metric-panel { grid-template-columns: 1fr; padding: 22px; }
-      .metric-panel .m:nth-last-child(-n+2) { border-bottom: 1px dashed rgba(148,180,255,0.1); }
-      .metric-panel .m:last-child { border-bottom: none; }
-    }
+    @media (max-width: 680px) { .sol-nav { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .sol-features li { grid-template-columns: 1fr; gap: 2px; } }
   </style>
 </head>
 <body>
@@ -89,203 +83,181 @@
 <!-- ===== PAGE HERO ===== -->
 <section class="hero page-hero">
   <div class="wrap">
-    <div class="hero-badge reveal in"><span class="dot"></span>Product Suite · 5 Solutions</div>
     <h1 class="h-display reveal in">현장에서 태어난<br /><span class="grad-text">자체 개발 AI 솔루션</span></h1>
     <p class="lead reveal" data-delay="1">
-      디구루의 솔루션은 컨설팅 보고서가 아니라 코드로 존재합니다.
-      물리·AI 디지털 트윈부터 온프레미스 RAG, MLOps 기반 예측 시뮬레이션, 노코드 EDA까지,
-      환각 차단·데이터 주권·재현성을 원칙으로 설계했습니다.
+      설비 진단부터 내부망 지식 AI, 경보 관제, 수요예측까지.
+      판정과 답변마다 근거를 함께 제시해 담당자가 확인하고 결정할 수 있게 합니다.
     </p>
-    <div class="chip-row reveal" data-delay="2" style="margin-top:30px">
-      <span class="chip hl">On-Premise LLM</span>
-      <span class="chip hl">RAG Pipeline</span>
-      <span class="chip hl">Digital Twin</span>
-      <span class="chip hl">MLOps · AutoML</span>
-      <span class="chip hl">Grounded AI</span>
-    </div>
+    <nav class="sol-nav reveal" data-delay="2" aria-label="솔루션 바로가기">
+      <a href="#conveydx"><b>ConveyDx</b><span>컨베이어 예지정비</span></a>
+      <a href="#grindopt"><b>GrindOpt</b><span>연삭기 진동 모니터링</span></a>
+      <a href="#docvec"><b>DocVec</b><span>내부망 구축형 지식 AI</span></a>
+      <a href="#evicase"><b>EviCase</b><span>경보 대응 근거 관제</span></a>
+      <a href="#predictopt"><b>PredictOpt</b><span>AI 예측 분석 시뮬레이션</span></a>
+    </nav>
   </div>
 </section>
 
-<!-- ===== 01 AI Servor ===== -->
-<section class="sol-block" id="aiservor">
-  <div class="watermark" aria-hidden="true">TWIN</div>
-  <div class="wrap">
+<!-- ===== ConveyDx ===== -->
+<section class="sol-block" id="conveydx">
+  <div class="wrap sol-grid">
     <div class="sol-head reveal">
-      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">precision_manufacturing</span></span>
-      <span class="sol-num">SOLUTION 01</span>
-      <h2 class="sol-name">AI Servor</h2>
-      <span class="sol-cat">Physics-Informed AI · Digital Twin</span>
-    </div>
-    <p class="sol-tagline reveal">예측을 넘어, 처방까지. 제조 암묵지를 디지털 트윈으로.</p>
-    <p class="sol-desc reveal" data-delay="1">
-      알루미늄 다이캐스팅 평탄화 교정의 숙련공 노하우를 <strong>물리 해석 + AI가 결합된 디지털 트윈</strong>으로 전환합니다.
-      3D CAD 형상과 합금 물성, 단 2개의 입력만으로 변형 예측은 물론 서보 배치와 가압 스트로크라는
-      <strong>처방(Prescriptive AI)</strong>까지 설계 단계에서 자동 산출합니다.
-    </p>
-    <div class="sol-grid">
-      <div class="reveal" data-delay="1">
-        <ul class="feature-cols">
-          <li><b>2입력 → 교정 전략 완성</b>:&nbsp;실물·시제 없이 CAD + 물성만으로 설계 단계 도출, 신규 합금은 물성 등록만으로 즉시 반영</li>
-          <li><b>몬테카를로 × 비지도 AI 군집</b>:&nbsp;수천 회 변형 시뮬레이션을 소수 대표 변형유형으로 자동 압축</li>
-          <li><b>Full-Rank 최소 서보 설계</b>:&nbsp;모든 휨 모드를 독립 제어하는 최소 서보 수와 유형별 스트로크 산출</li>
-          <li><b>False-Green 차단</b>:&nbsp;검증값과 모델 추정을 구조적으로 분리, 실측 보정 전 합격 판정 원천 봉쇄</li>
-          <li><b>합금·형상 무관 단일 엔진</b>:&nbsp;11단계 파이프라인, 코드 수정 없이 신규 부품 대응</li>
-          <li><b>클로즈드 루프 고도화</b>:&nbsp;현장 실측(3D 스캔·서보 힘) 역추정으로 운용할수록 정밀해지는 순환 구조</li>
-        </ul>
+      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">conveyor_belt</span></span>
+      <div>
+        <h2 class="sol-name">ConveyDx</h2>
+        <p class="sol-cat">컨베이어 예지정비</p>
       </div>
-      <div class="metric-panel reveal" data-delay="2">
-        <div class="m"><div class="v">0.12%</div><div class="k">고유주파수 예측 오차 (해석해 대비)</div></div>
-        <div class="m"><div class="v">0.956</div><div class="k">변형유형 군집 안정성 (ARI)</div></div>
-        <div class="m"><div class="v">±0.3mm</div><div class="k">센서 기반 정량 합격 기준</div></div>
-        <div class="m"><div class="v">11단계</div><div class="k">입력→처방 E2E 파이프라인</div></div>
+    </div>
+    <div class="reveal">
+      <p class="sol-tagline">컨베이어 고장을 미리 찾아, 돌발 정지를 계획 정비로.</p>
+      <p class="sol-desc">구동부 베어링 하우징의 진동을 분석해 결함 부위를 판정 근거와 함께 제시하고 진행 경과를 추적합니다. 정비 담당자는 이 결과로 정비 시점을 생산 일정에 맞춰 정합니다.</p>
+      <ul class="sol-features">
+          <li><b>진단 항목 9종</b>베어링은 손상 부위까지, 축계와 기어는 이상의 종류까지 구분</li>
+          <li><b>위험도 순 상태 감시</b>전 설비의 상태를 한 화면에 모아 점검 인력을 이상 있는 설비에 먼저 배치</li>
+          <li><b>직접 확인하는 판정 근거</b>결함 주파수 계산값과 관측 피크를 함께 표시</li>
+          <li><b>설비 제어 변경 없음</b>기존 운전 방식을 유지한 채 센서 부착만으로 도입</li>
+      </ul>
+    </div>
+    <div class="brochure reveal" data-delay="1">
+      <a class="cover" href="assets/brochure/conveydx.pdf" target="_blank" rel="noopener" aria-label="ConveyDx 브로셔 새 탭에서 보기">
+        <img src="assets/brochure/conveydx.webp" width="1200" height="848" loading="lazy" alt="ConveyDx 브로셔 표지" />
+      </a>
+      <div class="brochure-actions">
+        <a class="btn btn-ghost" href="assets/brochure/conveydx.pdf" target="_blank" rel="noopener">브로셔 보기</a>
+        <a class="btn btn-ghost" href="assets/brochure/conveydx.pdf" download="DGURU_ConveyDx_브로셔.pdf">내려받기</a>
+        <span class="brochure-meta">PDF · 8쪽 · 2.9MB</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 02 InsightFinder ===== -->
-<section class="sol-block alt" id="insightfinder">
-  <div class="watermark" aria-hidden="true">RAG</div>
-  <div class="wrap">
+<!-- ===== GrindOpt ===== -->
+<section class="sol-block alt" id="grindopt">
+  <div class="wrap sol-grid">
     <div class="sol-head reveal">
-      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">travel_explore</span></span>
-      <span class="sol-num">SOLUTION 02</span>
-      <h2 class="sol-name">InsightFinder</h2>
-      <span class="sol-cat">Agentic RAG · Local sLLM · Semantic Search</span>
-    </div>
-    <p class="sol-tagline reveal">질문 한 줄에서 분석기획 보고서까지. 의미·맥락에 충실한 결과물을 생성합니다.</p>
-    <p class="sol-desc reveal" data-delay="1">
-      자연어 질문 하나면 보유 데이터로 <strong>"무엇을 분석할 수 있는지"를 RAG가 찾아 추천</strong>하고
-      분석기획 보고서 초안까지 자동 생성합니다. 실제 DB 스키마에 그라운딩된 버티컬 특화 엔진으로,
-      온프레미스 GPU에서 경량 sLLM으로 구동됩니다.
-    </p>
-    <div class="sol-grid">
-      <div class="reveal" data-delay="1">
-        <ul class="feature-cols">
-          <li><b>실데이터 그라운딩</b>:&nbsp;실제 DB에 존재하는 데이터셋만 추천, 조인키는 실 스키마 대조로 도출</li>
-          <li><b>하이브리드 검색 + CRAG</b>:&nbsp;Dense 시맨틱 + BM25(형태소) 재랭킹, 관련도 미달 시 질문을 스스로 재작성하는 자기교정 루프</li>
-          <li><b>근거·출처 자동 부착</b>:&nbsp;모든 생성 문장을 검색 근거와 대조, 미달 문장엔 "근거 미확인" 경고</li>
-          <li><b>도메인 파인튜닝 sLLM</b>:&nbsp;QLoRA로 파인튜닝한 경량 단일 모델로 의도추출·시나리오 생성·재작성 일괄 처리</li>
-          <li><b>6차원 데이터 품질 진단</b>:&nbsp;완전성·최신성·정확성·일관성·접근성·추적가능성 자동 채점</li>
-          <li><b>시큐리티 바이 디자인</b>:&nbsp;입력·컨텍스트·출력 3중 PII 마스킹, 프롬프트 인젝션 차단, HMAC 서명·감사로그</li>
-        </ul>
+      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">settings_motion_mode</span></span>
+      <div>
+        <h2 class="sol-name">GrindOpt</h2>
+        <p class="sol-cat">연삭기 진동 모니터링</p>
       </div>
-      <div class="metric-panel reveal" data-delay="2">
-        <div class="m"><div class="v">0건</div><div class="k">데이터셋 환각 · 실 DB 스키마 그라운딩 구조 기준</div></div>
-        <div class="m"><div class="v">56만+</div><div class="k">색인된 법령·정책·사례 근거</div></div>
-        <div class="m"><div class="v">12단계</div><div class="k">질문→보고서 E2E 파이프라인</div></div>
-        <div class="m"><div class="v">3중</div><div class="k">PII 마스킹 (입력·컨텍스트·출력)</div></div>
+    </div>
+    <div class="reveal">
+      <p class="sol-tagline">스파크아웃 시간은 측정값으로 정하고, 가공 이상은 조기에 감지.</p>
+      <p class="sol-desc">연삭기 스핀들의 진동을 가공 사이클마다 분석해 스파크아웃 권고 시간과 가공 이상 징후의 등급, 추정 원인을 제시합니다.</p>
+      <ul class="sol-features">
+          <li><b>스파크아웃 시간 최적화</b>사이클별 진동 감쇠를 측정해 설정 시간의 적정 여부와 권고 시간 제시</li>
+          <li><b>가공 이상 징후 조기 감지</b>정상 상태의 기준 스펙트럼과 비교해 등급과 추정 원인 표시</li>
+          <li><b>데이터 유효성 검사</b>제외 조건에 해당하는 측정 데이터는 판정에서 제외</li>
+          <li><b>판정 이력과 기록 재생</b>지난 판정을 당시 기록으로 다시 확인</li>
+      </ul>
+    </div>
+    <div class="brochure reveal" data-delay="1">
+      <a class="cover" href="assets/brochure/grindopt.pdf" target="_blank" rel="noopener" aria-label="GrindOpt 브로셔 새 탭에서 보기">
+        <img src="assets/brochure/grindopt.webp" width="1200" height="848" loading="lazy" alt="GrindOpt 브로셔 표지" />
+      </a>
+      <div class="brochure-actions">
+        <a class="btn btn-ghost" href="assets/brochure/grindopt.pdf" target="_blank" rel="noopener">브로셔 보기</a>
+        <a class="btn btn-ghost" href="assets/brochure/grindopt.pdf" download="DGURU_GrindOpt_브로셔.pdf">내려받기</a>
+        <span class="brochure-meta">PDF · 14쪽 · 1.7MB</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 03 DocVec ===== -->
+<!-- ===== DocVec ===== -->
 <section class="sol-block" id="docvec">
-  <div class="watermark" aria-hidden="true">VECTOR</div>
-  <div class="wrap">
+  <div class="wrap sol-grid">
     <div class="sol-head reveal">
       <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">description</span></span>
-      <span class="sol-num">SOLUTION 03</span>
-      <h2 class="sol-name">DocVec</h2>
-      <span class="sol-cat">RAG Data Platform · Vector DB · Hybrid LLM</span>
-    </div>
-    <p class="sol-tagline reveal">문서를 신뢰할 수 있는 답변으로. AI 프로젝트의 데이터 계층.</p>
-    <p class="sol-desc reveal" data-delay="1">
-      업로드부터 청크·임베딩, 벡터 인덱싱, 하이브리드 검색, 인용 기반 답변까지,
-      <strong>RAG 구축·운영의 전 과정을 하나의 플랫폼</strong>에서 처리합니다.
-      민감 데이터는 로컬 LLM으로, 필요할 때만 클라우드 모델로, 비용과 데이터 주권을 함께 통제합니다.
-    </p>
-    <div class="sol-grid">
-      <div class="reveal" data-delay="1">
-        <ul class="feature-cols">
-          <li><b>하이브리드 LLM 아키텍처</b>:&nbsp;온프레미스 로컬 모델 + 클라우드 모델(OpenAI·Anthropic)을 작업 단위로 선택</li>
-          <li><b>시맨틱 + 키워드 하이브리드 검색</b>:&nbsp;다국어 임베딩과 Qdrant 벡터 DB, 키워드 검색 결합으로 재현율 보완</li>
-          <li><b>Grounded Answers</b>:&nbsp;모든 답변에 근거 문서·페이지·컬렉션을 인용, 추적·검증 가능</li>
-          <li><b>멀티테넌시</b>:&nbsp;컬렉션·API 키·시스템 프롬프트를 프로젝트 단위로 격리, 팀·고객별 독립 운영</li>
-          <li><b>RBAC 거버넌스</b>:&nbsp;Owner·Editor·Viewer 역할 기반 접근 제어</li>
-          <li><b>비동기 파이프라인</b>:&nbsp;작업 큐 기반 대용량 문서 백그라운드 처리, 상태 실시간 추적</li>
-        </ul>
+      <div>
+        <h2 class="sol-name">DocVec</h2>
+        <p class="sol-cat">내부망 구축형 지식 AI</p>
       </div>
-      <div class="metric-panel reveal" data-delay="2">
-        <div class="m"><div class="v">E2E</div><div class="k">업로드→임베딩→검색→인용 단일 플랫폼</div></div>
-        <div class="m"><div class="v">Hybrid</div><div class="k">로컬 sLLM + 클라우드 LLM 선택 구동</div></div>
-        <div class="m"><div class="v">100%</div><div class="k">출처 인용 기반 답변 (Grounded)</div></div>
-        <div class="m"><div class="v">RBAC</div><div class="k">프로젝트 격리 + 역할 기반 접근 제어</div></div>
+    </div>
+    <div class="reveal">
+      <p class="sol-tagline">사내 문서에 물으면, 근거 원문이 붙은 답을.</p>
+      <p class="sol-desc">규정, 절차, 지난 자료를 직접 찾는 대신 질문으로 답을 받습니다. 기본 구성에서는 자체 서버의 로컬 LLM이 답을 만들어 문서가 외부 AI 서비스로 나가지 않습니다.</p>
+      <ul class="sol-features">
+          <li><b>출처 있는 답변</b>답 안의 번호마다 근거 발췌문과 원문 위치를 표시하고, 근거가 부족하면 답변 보류</li>
+          <li><b>11종 이상 문서 형식</b>HWP, PDF, 오피스 문서를 제목, 표, 조항 구조대로 판독</li>
+          <li><b>문서별 열람 권한</b>볼 권한이 있는 문서만 답의 근거로 사용</li>
+          <li><b>민감정보 마스킹</b>주민등록번호, 계좌번호 등 10종을 탐지하고 열람 기록 보관</li>
+      </ul>
+    </div>
+    <div class="brochure reveal" data-delay="1">
+      <a class="cover" href="assets/brochure/docvec.pdf" target="_blank" rel="noopener" aria-label="DocVec 브로셔 새 탭에서 보기">
+        <img src="assets/brochure/docvec.webp" width="1200" height="848" loading="lazy" alt="DocVec 브로셔 표지" />
+      </a>
+      <div class="brochure-actions">
+        <a class="btn btn-ghost" href="assets/brochure/docvec.pdf" target="_blank" rel="noopener">브로셔 보기</a>
+        <a class="btn btn-ghost" href="assets/brochure/docvec.pdf" download="DGURU_DocVec_브로셔.pdf">내려받기</a>
+        <span class="brochure-meta">PDF · 8쪽 · 0.7MB</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== 04 PredictOps ===== -->
-<section class="sol-block alt" id="predictops">
-  <div class="watermark" aria-hidden="true">PREDICT</div>
-  <div class="wrap">
+<!-- ===== EviCase ===== -->
+<section class="sol-block alt" id="evicase">
+  <div class="wrap sol-grid">
+    <div class="sol-head reveal">
+      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">notifications_active</span></span>
+      <div>
+        <h2 class="sol-name">EviCase</h2>
+        <p class="sol-cat">경보 대응 근거 관제</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="sol-tagline">경보마다 근거가 붙어, 누가 맡아도 같은 기준으로 대응.</p>
+      <p class="sol-desc">경보에 맞는 매뉴얼과 규정 조항, 과거 조치를 찾아 함께 보여 줍니다. 설비 경보, 서버 모니터링, 거래 감시, 시설 감시를 같은 형식으로 관리합니다.</p>
+      <ul class="sol-features">
+          <li><b>단계별 근거 매칭</b>이벤트 유형과 대상이 정확히 일치하는 근거부터 찾고, 없으면 범위 확대</li>
+          <li><b>담당자가 확정하는 판단</b>AI 초안은 담당자가 확인한 뒤 확정하고 결정한 사람과 시각 기록</li>
+          <li><b>오탐 알림 억제</b>새 탐지기는 알림 없이 관찰하고, 전환 기준을 충족한 뒤 알림 시작</li>
+          <li><b>설정으로 분야 추가</b>새 시스템은 연결, 규칙, 문서 설정으로 관제에 추가</li>
+      </ul>
+    </div>
+    <div class="brochure reveal" data-delay="1">
+      <a class="cover" href="assets/brochure/evicase.pdf" target="_blank" rel="noopener" aria-label="EviCase 브로셔 새 탭에서 보기">
+        <img src="assets/brochure/evicase.webp" width="1200" height="848" loading="lazy" alt="EviCase 브로셔 표지" />
+      </a>
+      <div class="brochure-actions">
+        <a class="btn btn-ghost" href="assets/brochure/evicase.pdf" target="_blank" rel="noopener">브로셔 보기</a>
+        <a class="btn btn-ghost" href="assets/brochure/evicase.pdf" download="DGURU_EviCase_브로셔.pdf">내려받기</a>
+        <span class="brochure-meta">PDF · 6쪽 · 0.8MB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PredictOpt ===== -->
+<section class="sol-block" id="predictopt">
+  <div class="wrap sol-grid">
     <div class="sol-head reveal">
       <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">timeline</span></span>
-      <span class="sol-num">SOLUTION 04</span>
-      <h2 class="sol-name">PredictOps</h2>
-      <span class="sol-cat">Forecasting Simulation · MLOps · AutoML</span>
-    </div>
-    <p class="sol-tagline reveal">예측의 신뢰성은 모델이 아니라 데이터 정합성에서 시작됩니다.</p>
-    <p class="sol-desc reveal" data-delay="1">
-      매출·수요·재고·에너지 등 어떤 시계열이든 연결해 <strong>18종 예측 모델을 AutoML 방식으로 병렬 실험·비교</strong>하는
-      웹 기반 예측 시뮬레이션 엔진. 실행 직전 데이터 정합성을 자동 진단하는 Pre-flight 게이트가
-      "이 데이터셋에서만 좋아 보이는 모델"을 걸러냅니다.
-    </p>
-    <div class="sol-grid">
-      <div class="reveal" data-delay="1">
-        <ul class="feature-cols">
-          <li><b>18종 모델 병렬 실험</b>:&nbsp;ARIMA·SARIMA부터 XGBoost·LGBM, LSTM·N-BEATS까지 한 화면에서 실행·비교</li>
-          <li><b>앙상블 3종 결합</b>:&nbsp;Voting·Stacking·Blending, 동일 모델 하이퍼파라미터 다중 인스턴스 동시 실험</li>
-          <li><b>정합성 자동 진단 6종</b>:&nbsp;Look-ahead 누수 차단, 주기 정규화, 스케일 진단, 변환 검증, 커버리지 보정, Pre-flight 종합 점검</li>
-          <li><b>요인별 전처리 26종</b>:&nbsp;결측·이상치·스케일·시차를 설명변수별로 개별 최적화</li>
-          <li><b>정교한 요인 분석</b>:&nbsp;교차상관 최적 시차, 그레인저 인과, VIF 다중공선성, 순열 중요도로 근거 있는 변수 선택</li>
-          <li><b>MLOps 운영 체계</b>:&nbsp;실험 이력 관리와 지속 재학습(CT)으로 배포 후에도 성능 유지</li>
-        </ul>
-      </div>
-      <div class="metric-panel reveal" data-delay="2">
-        <div class="m"><div class="v">18종</div><div class="k">예측 모델 (통계·트리·딥러닝)</div></div>
-        <div class="m"><div class="v">26종</div><div class="k">요인별 전처리 옵션</div></div>
-        <div class="m"><div class="v">6종</div><div class="k">실행 전 정합성 자동 진단 (GUARD)</div></div>
-        <div class="m"><div class="v">3종</div><div class="k">앙상블 결합 (Voting·Stacking·Blending)</div></div>
+      <div>
+        <h2 class="sol-name">PredictOpt</h2>
+        <p class="sol-cat">AI 예측 분석 시뮬레이션</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 05 DataForge ===== -->
-<section class="sol-block" id="dataforge">
-  <div class="watermark" aria-hidden="true">FORGE</div>
-  <div class="wrap">
-    <div class="sol-head reveal">
-      <span class="sol-icon"><span class="material-symbols-outlined" aria-hidden="true">analytics</span></span>
-      <span class="sol-num">SOLUTION 05</span>
-      <h2 class="sol-name">DataForge</h2>
-      <span class="sol-cat">Enterprise EDA · No-Code · On-Premise</span>
+    <div class="reveal">
+      <p class="sol-tagline">다양한 데이터와 여러 예측 모델로 최적을 찾는 시뮬레이션.</p>
+      <p class="sol-desc">사내 실적과 외부 데이터에서 요인을 고르고 여러 모델을 같은 조건에서 한 번에 비교합니다. 분석 설정부터 결과 해석까지 화면 4단계로 진행합니다.</p>
+      <ul class="sol-features">
+          <li><b>예측 모델 17종 비교</b>통계, 트리, 딥러닝 모델을 코딩 없이 실행하고 앙상블로 결합</li>
+          <li><b>예측 근거 설명</b>요인 중요도와 주요 시점의 요인 값을 결과와 함께 제시</li>
+          <li><b>잔차 검정 6종</b>모델마다 판정을 제시하고, 전처리 통계는 학습 구간에서만 구해 정보 누수 차단</li>
+          <li><b>분석 이력 복원</b>당시 설정과 전처리를 불러와 같은 조건으로 재실행</li>
+      </ul>
     </div>
-    <p class="sol-tagline reveal">"코드는 없이, 근거는 전부."</p>
-    <p class="sol-desc reveal" data-delay="1">
-      데이터 로딩부터 보고서까지 <strong>EDA 8단계 전 과정을 코드 한 줄 없이</strong> 수행하는
-      증강분석(Augmented Analytics) 데스크탑 솔루션. 모든 변경은 100% 기록되고 원본부터 그대로 재현되며,
-      데이터가 내 PC를 떠나지 않습니다.
-    </p>
-    <div class="sol-grid">
-      <div class="reveal" data-delay="1">
-        <ul class="feature-cols">
-          <li><b>노코드 8단계 EDA</b>:&nbsp;프로파일링·이상치·다변량·타겟 분석을 GUI 한 화면에서, 필요 시 동일 작업의 Python 코드 제공</li>
-          <li><b>통계 해석 자동 생성</b>:&nbsp;차트 옆에 통계 진단과 자연어 해석을 나란히, 검증 코드 원클릭 확인</li>
-          <li><b>이상치 탐지 4종 + Quick Fix</b>:&nbsp;IQR·Z-Score·Modified Z·Percentile 탐지 후 그 자리에서 즉시 처리</li>
-          <li><b>XAI 기반 중요도 5종 비교</b>:&nbsp;RF·Permutation·MI·XGBoost·SHAP 매트릭스로 알고리즘 편향까지 검증</li>
-          <li><b>Action Replay</b>:&nbsp;원본 읽기 전용 보존, 승인된 변경만 기록·순차 재실행으로 완전 재현</li>
-          <li><b>데이터 주권</b>:&nbsp;로컬 루프백(127.0.0.1) 전용 구동, 클라우드 반출 경로 원천 차단, CP949·EUC-KR 자동 감지</li>
-        </ul>
-      </div>
-      <div class="metric-panel reveal" data-delay="2">
-        <div class="m"><div class="v">8단계</div><div class="k">EDA 전 과정 노코드 파이프라인</div></div>
-        <div class="m"><div class="v">100%</div><div class="k">작업 이력 추적·재현 (Action Replay)</div></div>
-        <div class="m"><div class="v">5종</div><div class="k">타겟 중요도 알고리즘 교차 검증</div></div>
-        <div class="m"><div class="v">0건</div><div class="k">원본 훼손 · 외부 데이터 반출 (읽기 전용 보존)</div></div>
+    <div class="brochure reveal" data-delay="1">
+      <a class="cover" href="assets/brochure/predictopt.pdf" target="_blank" rel="noopener" aria-label="PredictOpt 브로셔 새 탭에서 보기">
+        <img src="assets/brochure/predictopt.webp" width="1200" height="848" loading="lazy" alt="PredictOpt 브로셔 표지" />
+      </a>
+      <div class="brochure-actions">
+        <a class="btn btn-ghost" href="assets/brochure/predictopt.pdf" target="_blank" rel="noopener">브로셔 보기</a>
+        <a class="btn btn-ghost" href="assets/brochure/predictopt.pdf" download="DGURU_PredictOpt_브로셔.pdf">내려받기</a>
+        <span class="brochure-meta">PDF · 7쪽 · 0.9MB</span>
       </div>
     </div>
   </div>
