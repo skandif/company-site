@@ -29,9 +29,10 @@
     .phase-card .outcome {
       margin-top: 22px; padding: 10px 16px; border-radius: 10px;
       background: rgba(45,217,255,0.07); border: 1px solid rgba(45,217,255,0.2);
-      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--cyan);
-      display: inline-block;
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; color: var(--cyan);
+      display: inline-block; white-space: nowrap;
     }
+    @media (max-width: 1100px) { .phase-card .outcome { white-space: normal; } }
     /* framework diagram */
     .fw { display: grid; grid-template-columns: 0.8fr 1.4fr 0.8fr; gap: 22px; align-items: stretch; }
     .fw-col { border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(148,180,255,0.05), rgba(148,180,255,0.015)); padding: 28px 26px; display: flex; flex-direction: column; gap: 12px; }
@@ -66,9 +67,9 @@
     <a href="index.html" class="logo"><span class="logo-d">D</span>GURU</a>
     <nav class="menu" id="site-menu">
       <a href="index.html">Home</a>
-      <a href="technology.html">Technology</a>
+      <a href="technology.html">Solution</a>
       <a href="service.html" class="active">Service</a>
-      <a href="performance.html">Performance</a>
+      <a href="performance.html">Reference</a>
       <a href="contact.html">Contact</a>
     </nav>
     <div class="nav-cta">
@@ -112,7 +113,7 @@
         <div class="phase-num">01</div>
         <span class="tag">Data Engineering</span>
         <h3 style="margin-top:16px">GenAI-Ready<br />데이터 엔지니어링</h3>
-        <p style="margin-top:10px">고품질 AI를 위한 데이터 자산화와 파이프라인 최적화.</p>
+        <p style="margin-top:10px">데이터 자산화와 파이프라인 최적화.</p>
         <ul class="kbd-list">
           <li>정형·비정형 데이터 통합 및 최적화</li>
           <li>벡터 DB 기반 하이브리드 검색 인프라</li>
@@ -126,7 +127,7 @@
         <div class="phase-num">02</div>
         <span class="tag">GenAI · LLM</span>
         <h3 style="margin-top:16px">LLM · 파운데이션<br />모델 최적화</h3>
-        <p style="margin-top:10px">최신 Foundation Model로 도메인 특화 지능을 구현.</p>
+        <p style="margin-top:10px">파운데이션 모델로 도메인 특화 지능 구현.</p>
         <ul class="kbd-list">
           <li>도메인 특화 sLLM 파인튜닝 (SFT · DPO · QLoRA)</li>
           <li>Agentic RAG 기반 의사결정 지원 시스템</li>
@@ -140,9 +141,9 @@
         <div class="phase-num">03</div>
         <span class="tag">Predictive ML</span>
         <h3 style="margin-top:16px">적응형 ML ·<br />예측 분석</h3>
-        <p style="margin-top:10px">비즈니스 리스크를 사전에 관리하는 예측 모델링.</p>
+        <p style="margin-top:10px">리스크를 사전에 관리하는 예측 모델링.</p>
         <ul class="kbd-list">
-          <li>수요·물동량 시계열 예측 (18종 모델 앙상블)</li>
+          <li>수요·물동량 시계열 예측 (17종 이상 모델 앙상블)</li>
           <li>고장예지·예지정비(PdM) 모델</li>
           <li>에너지 발전·소비 예측 및 최적화</li>
           <li>자동 재학습(CT)으로 성능 유지</li>
@@ -268,9 +269,9 @@
         <h4>Sitemap</h4>
         <ul>
           <li><a href="index.html">Home</a></li>
-          <li><a href="technology.html">Technology</a></li>
+          <li><a href="technology.html">Solution</a></li>
           <li><a href="service.html">Service</a></li>
-          <li><a href="performance.html">Performance</a></li>
+          <li><a href="performance.html">Reference</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
