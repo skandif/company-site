@@ -21,41 +21,22 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
   <noscript><style>.reveal{opacity:1;transform:none}.material-symbols-outlined{opacity:1}</style></noscript>
   <style>
     .section { padding: clamp(64px, 8vw, 92px) 0; }
     .dna { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .dna .tag + h3 { margin-top: 18px; }
-    .dna p, .flow p, .ref p { text-wrap: pretty; }
+    .dna p { text-wrap: pretty; }
     .dna-rules { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .dna-rules > div { padding: 0 32px; border-left: 1px solid var(--line); }
     .dna-rules > div:first-child { padding-left: 0; border-left: 0; }
     .dna-rules > div:last-child { padding-right: 0; }
-    /* 한 장으로 이어진 그림 아래에 네 단계를 같은 폭으로 놓음. 좁은 화면에서는 그림을 넷으로 잘라 단계마다 붙임 */
-    .flow img { display: block; width: 100%; height: auto; margin-bottom: 26px; }
-    .flow ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .flow li { padding-right: 30px; }
-    .flow h3 { font-size: 20px; margin-bottom: 8px; }
-    .flow p { font-size: 15.5px; line-height: 1.65; color: var(--text-1); }
-    .ref-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
-    .ref { display: flex; flex-direction: column; color: inherit; }
-    .ref img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; margin-bottom: 18px; }
-    .ref .tag { align-self: flex-start; }
-    .ref h3 { margin-top: 14px; }
-    .ref .result { margin-top: 10px; font-weight: 600; color: var(--cyan); }
     @media (max-width: 760px) {
       .dna, .dna-rules { grid-template-columns: minmax(0, 1fr); }
       .dna-rules > div { padding: 18px 0; border-left: 0; border-top: 1px solid var(--line); }
       .dna-rules > div:first-child { padding-top: 0; border-top: 0; }
       .dna-rules > div:last-child { padding-bottom: 0; }
-      .flow img { display: none; }
-      .flow ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-      .flow li { padding-right: 0; }
-      .flow li::before { content: ""; display: block; aspect-ratio: 300 / 272; max-width: 330px; margin: 0 auto 10px; background: url(assets/section/flow.svg) 0 0 / 400% auto no-repeat; }
-      .flow li:nth-child(2)::before { background-position-x: 33.333%; }
-      .flow li:nth-child(3)::before { background-position-x: 66.667%; }
-      .flow li:nth-child(4)::before { background-position-x: 100%; }
     }
   </style>
 </head>
@@ -152,62 +133,6 @@
         <div><h3>신뢰할 수 있는 AI</h3><p>환각 차단, 근거 추적, 데이터 주권. 신뢰할 수 없는 AI는 서비스하지 않는다는 원칙을 지킵니다.</p></div>
         <div><h3>숫자로 증명하는 성과</h3><p>정확도, 절감률, 예측력. 모든 프로젝트의 성과를 정량 지표로 검증하고 숫자로 증명합니다.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== BUSINESS AREAS ===== -->
-<section class="section" style="background:rgba(6,15,31,0.45)">
-  <div class="watermark" aria-hidden="true">WHAT WE DO</div>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">What We Do</span>
-      <h2 class="h-section">데이터 체계부터 AI 운영까지,<br />엔드투엔드로 책임집니다</h2>
-    </div>
-    <div class="flow reveal">
-      <img src="assets/section/flow.svg" width="1200" height="314" alt="" />
-      <ul>
-        <li><h3>데이터 파운데이션</h3><p>지속적인 분석이 가능한 데이터 체계 설계. 표준화·거버넌스로 데이터의 가용성과 활용성을 극대화합니다.</p></li>
-        <li><h3>데이터 인텔리전스</h3><p>탐색·마이닝 기반 인사이트 도출과 LLM 기반 분석 서비스로 다각화된 의사결정을 지원합니다.</p></li>
-        <li><h3>AI 분석모델 개발</h3><p>검증된 딥러닝·머신러닝 예측 모델을 개발하고, 지속&nbsp;학습으로 성능을 유지&#8288;·&#8288;고도화합니다.</p></li>
-        <li><h3>운영·교육 지원</h3><p>분석 설계 교육과 유지보수로 도입 후 모델 운영을 지원합니다.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ===== REFERENCE ===== -->
-<section class="section" id="reference">
-  <div class="wrap">
-    <div class="section-head ref-head reveal">
-      <div>
-        <span class="eyebrow">Reference</span>
-        <h2 class="h-section">현장에서 검증된 예측 AI</h2>
-      </div>
-      <a href="performance.html" class="btn btn-ghost">레퍼런스 전체 보기 <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="grid grid-3">
-      <a class="card ref reveal" href="performance.html#forecast" data-delay="0">
-        <img src="assets/section/forecast.webp" alt="" />
-        <span class="tag">Maritime · Port</span>
-        <h3>지능형 항만수요 예측시스템</h3>
-        <p>국내 항만·품목별 물동량과 세계 컨테이너 물동량을 예측하는 국가 시스템.</p>
-        <p class="result">세계 물동량 예측 정확도 95%.</p>
-      </a>
-      <a class="card ref reveal" href="performance.html#pdm" data-delay="1">
-        <img src="assets/section/pdm.webp" alt="" />
-        <span class="tag">Rail Infrastructure</span>
-        <h3>철도 신호설비 고장예지 시스템</h3>
-        <p>선로전환기·궤도회로 등 6개 대분류 설비, 192개 진단 항목을 최소 30분 단위로 자동 진단.</p>
-        <p class="result">센서 신호 기반 고장예지 정확도 90% 이상.</p>
-      </a>
-      <a class="card ref reveal" href="performance.html#energy" data-delay="2">
-        <img src="assets/section/energy.webp" alt="" />
-        <span class="tag">Power · Renewable</span>
-        <h3>신재생에너지 AI 분석 플랫폼</h3>
-        <p>기관별로 분산된 공공데이터를 융합해 태양광 발전량 예측과 사업 입지등급을 산출하는 대국민 원스톱 포탈.</p>
-        <p class="result">이용률 예측 오차 1~2%.</p>
-      </a>
     </div>
   </div>
 </section>
