@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
   <noscript><style>.reveal{opacity:1;transform:none}.material-symbols-outlined{opacity:1}</style></noscript>
 </head>
 <body>
@@ -43,7 +43,8 @@
 </header>
 
 <!-- ===== HERO ===== -->
-<section class="hero">
+<section class="hero hero-home">
+  <canvas id="hero-map" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-badge reveal in"><span class="dot"></span>AI · BIG DATA · INTELLIGENCE · SINCE 2016</div>
     <h1 class="h-display reveal in">데이터에서 지능으로,<br /><span class="grad-text">지능에서 가치로.</span></h1>
@@ -58,6 +59,7 @@
       <a href="performance.html" class="btn btn-ghost">레퍼런스 보기 <span class="arr" aria-hidden="true">→</span></a>
     </div>
   </div>
+  <button class="hero-pause" id="hero-pause" type="button">멈춤</button>
 </section>
 
 <!-- ===== STATS ===== -->
@@ -284,5 +286,6 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/hero.js"></script>
 </body>
 </html>
