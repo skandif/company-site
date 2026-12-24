@@ -44,6 +44,8 @@
     @media (max-width: 900px) {
       .contact-grid { grid-template-columns: 1fr; }
     }
+    /* 오른쪽 단추가 없어도 메뉴가 다른 페이지와 같은 자리에 오게 함 */
+    @media (min-width: 901px) { .nav-cta { min-width: 120px; } }
   </style>
 </head>
 <body>
@@ -62,7 +64,6 @@
       <a href="contact.html" class="active">Contact</a>
     </nav>
     <div class="nav-cta">
-      <a href="mailto:ssh@dataguru.co.kr" class="btn btn-primary">메일 보내기</a>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
     </div>
   </div>

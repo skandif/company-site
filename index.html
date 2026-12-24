@@ -35,7 +35,9 @@
     /* 한 장으로 이어진 그림 아래에 네 단계를 같은 폭으로 놓음. 좁은 화면에서는 그림을 넷으로 잘라 단계마다 붙임 */
     .flow img { display: block; width: 100%; height: auto; margin-bottom: 26px; }
     .flow ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .flow li { padding-right: 30px; }
+    .flow li { padding: 0 26px; border-left: 1px solid var(--line); }
+    .flow li:first-child { padding-left: 0; border-left: 0; }
+    .flow li:last-child { padding-right: 0; }
     .flow h3 { font-size: 20px; margin-bottom: 8px; }
     .flow p { font-size: 15.5px; line-height: 1.65; color: var(--text-1); }
     @media (max-width: 760px) {
@@ -44,8 +46,10 @@
       .dna-rules > div:first-child { padding-top: 0; border-top: 0; }
       .dna-rules > div:last-child { padding-bottom: 0; }
       .flow img { display: none; }
-      .flow ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-      .flow li { padding-right: 0; }
+      .flow ul { grid-template-columns: minmax(0, 1fr); }
+      .flow li { padding: 26px 0; border-left: 0; border-top: 1px solid var(--line); }
+      .flow li:first-child { padding-top: 0; border-top: 0; }
+      .flow li:last-child { padding-bottom: 0; }
       .flow li::before { content: ""; display: block; aspect-ratio: 300 / 272; max-width: 330px; margin: 0 auto 10px; background: url(assets/section/flow.svg?v=3) 0 0 / 400% auto no-repeat; }
       .flow li:nth-child(2)::before { background-position-x: 33.333%; }
       .flow li:nth-child(3)::before { background-position-x: 66.667%; }
@@ -160,7 +164,7 @@
     </div>
     <div class="flow reveal">
       <img src="assets/section/flow.svg?v=3" width="1200" height="314" alt="" />
-      <ul>
+      <ul class="card">
         <li><h3>데이터 파운데이션</h3><p>지속적인 분석이 가능한 데이터 체계 설계. 표준화·거버넌스로 데이터의 가용성과 활용성을 극대화합니다.</p></li>
         <li><h3>데이터 인텔리전스</h3><p>탐색·마이닝 기반 인사이트 도출과 LLM 기반 분석 서비스로 다각화된 의사결정을 지원합니다.</p></li>
         <li><h3>AI 분석모델 개발</h3><p>검증된 딥러닝·머신러닝 예측 모델을 개발하고, 지속&nbsp;학습으로 성능을 유지&#8288;·&#8288;고도화합니다.</p></li>
