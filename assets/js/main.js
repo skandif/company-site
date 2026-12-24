@@ -200,35 +200,6 @@
   );
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  /* ---------- animated counters ---------- */
-  const counterIO = new IntersectionObserver(
-    (entries) => {
-      for (const en of entries) {
-        if (!en.isIntersecting) continue;
-        counterIO.unobserve(en.target);
-        const el = en.target;
-        const target = parseFloat(el.dataset.count);
-        const decimals = (el.dataset.count.split(".")[1] || "").length;
-        const suffix = el.dataset.suffix || "";
-        const prefix = el.dataset.prefix || "";
-        if (reduceMotion) {
-          el.textContent = prefix + target.toFixed(decimals) + suffix;
-          continue;
-        }
-        const dur = 1600;
-        const t0 = performance.now();
-        (function tick(now) {
-          const p = Math.min(1, (now - t0) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = prefix + (target * eased).toFixed(decimals) + suffix;
-          if (p < 1) requestAnimationFrame(tick);
-        })(t0);
-      }
-    },
-    { threshold: 0.4 }
-  );
-  document.querySelectorAll("[data-count]").forEach((el) => counterIO.observe(el));
-
   /* ---------- card spotlight follows cursor ---------- */
   document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
