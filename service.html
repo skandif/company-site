@@ -47,9 +47,11 @@
     .flow img { display: block; width: 100%; height: auto; margin-bottom: 26px; }
     .flow ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .flow li { padding-right: 30px; }
-    .flow h3 { font-size: 20px; margin-bottom: 8px; }
+    .flow h2 { font-size: 20px; margin-bottom: 8px; }
     .flow p { font-size: 15.5px; line-height: 1.65; color: var(--text-1); }
     .flow p { text-wrap: pretty; }
+    /* 목록을 누르거나 #이름으로 들어오면 목록과 상자가 함께 보이는 높이에 멈춤 */
+    @media (min-width: 1081px) { .tabs .sol-block { scroll-margin-top: 210px; } }
     /* framework diagram */
     .fw { display: grid; grid-template-columns: 0.85fr 1.4fr 0.85fr; gap: 14px; align-items: stretch; flex: 1; }
     .fw-col { border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(148,180,255,0.05), rgba(148,180,255,0.015)); padding: 14px 10px; display: flex; flex-direction: column; gap: 7px; }
@@ -82,8 +84,10 @@
     }
     @media (max-width: 760px) {
       .flow img { display: none; }
-      .flow ul { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+      .flow ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 18px; }
       .flow li { padding-right: 0; }
+      .flow h2 { font-size: 17px; }
+      .flow p { font-size: 14.5px; }
       .flow li::before { content: ""; display: block; aspect-ratio: 300 / 272; max-width: 330px; margin: 0 auto 10px; background: url(assets/section/flow.svg) 0 0 / 400% auto no-repeat; }
       .flow li:nth-child(2)::before { background-position-x: 33.333%; }
       .flow li:nth-child(3)::before { background-position-x: 66.667%; }
@@ -118,12 +122,27 @@
   <div class="wrap">
     <h1 class="h-display reveal in">데이터에서 지능까지,<br /><span class="grad-text">끊김 없는 파이프라인</span></h1>
     <p class="lead reveal" data-delay="1">
-      디구루는 생성형 AI(GenAI)와 예측 ML을 하나의 파이프라인으로 설계합니다.<br class="br-pc" /> 데이터 엔지니어링, LLM 최적화, 적응형 예측 분석.<br class="br-pc" /> 세 단계가 유기적으로 맞물려 비즈니스 목표를 현실로 만듭니다.
+      디구루는 생성형 AI(GenAI)와 예측 ML을 하나의 파이프라인으로 설계합니다.<br class="br-pc" /> 데이터 체계부터 AI 운영까지, 엔드투엔드로 책임집니다.
     </p>
   </div>
 </section>
 
-<!-- ===== 목록(위) + 선택한 항목(아래) ===== -->
+<!-- ===== 전체 흐름 ===== -->
+<section class="section" style="padding:8px 0 56px">
+  <div class="wrap">
+    <div class="flow reveal">
+      <img src="assets/section/flow.svg" width="1200" height="314" alt="" />
+      <ul>
+        <li><h2>데이터 파운데이션</h2><p>지속적인 분석이 가능한 데이터 체계 설계. 표준화·거버넌스로 데이터의 가용성과 활용성을 극대화합니다.</p></li>
+        <li><h2>데이터 인텔리전스</h2><p>탐색·마이닝 기반 인사이트 도출과 LLM 기반 분석 서비스로 다각화된 의사결정을 지원합니다.</p></li>
+        <li><h2>AI 분석모델 개발</h2><p>검증된 딥러닝·머신러닝 예측 모델을 개발하고, 지속&nbsp;학습으로 성능을 유지&#8288;·&#8288;고도화합니다.</p></li>
+        <li><h2>운영·교육 지원</h2><p>분석 설계 교육과 유지보수로 도입 후 모델 운영을 지원합니다.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 세부 서비스: 목록(위) + 선택한 항목(아래) ===== -->
 <div class="wrap sol-layout tabs reveal">
     <nav class="sol-nav" aria-label="서비스 바로가기">
       <a href="#data"><b>데이터 엔지니어링</b><span>Data Engineering</span></a>
@@ -281,26 +300,6 @@
 </section>
 </div>
 </div>
-
-<!-- ===== PROCESS ===== -->
-<section class="section">
-  <div class="watermark" aria-hidden="true">WHAT WE DO</div>
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">What We Do</span>
-      <h2 class="h-section">데이터 체계부터 AI 운영까지,<br />엔드투엔드로 책임집니다</h2>
-    </div>
-    <div class="flow reveal">
-      <img src="assets/section/flow.svg" width="1200" height="314" alt="" />
-      <ul>
-        <li><h3>데이터 파운데이션</h3><p>지속적인 분석이 가능한 데이터 체계 설계. 표준화·거버넌스로 데이터의 가용성과 활용성을 극대화합니다.</p></li>
-        <li><h3>데이터 인텔리전스</h3><p>탐색·마이닝 기반 인사이트 도출과 LLM 기반 분석 서비스로 다각화된 의사결정을 지원합니다.</p></li>
-        <li><h3>AI 분석모델 개발</h3><p>검증된 딥러닝·머신러닝 예측 모델을 개발하고, 지속&nbsp;학습으로 성능을 유지&#8288;·&#8288;고도화합니다.</p></li>
-        <li><h3>운영·교육 지원</h3><p>분석 설계 교육과 유지보수로 도입 후 모델 운영을 지원합니다.</p></li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <!-- ===== CTA ===== -->
 <section class="section">
