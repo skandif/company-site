@@ -25,7 +25,10 @@
   <noscript><style>.reveal{opacity:1;transform:none}.material-symbols-outlined{opacity:1}</style></noscript>
   <style>
     /* 목록 틀은 assets/css/style.css, 여기는 상자 안 내용만 */
-    .svc { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 42%; gap: 40px; }
+    .svc { flex: 1; display: grid; grid-template-columns: 35% minmax(0, 1fr); gap: 56px; padding-top: 26px; }
+    .svc-text { align-self: center; }
+    .svc-text p { text-wrap: pretty; }
+    .svc-text p:last-child { margin-top: 14px; font-size: 16px; line-height: 1.7; color: var(--text-1); }
     /* 층 그림과 글: 항목 5개가 판 5장과 같은 높이에 놓이도록 줄 높이를 똑같이 나눔 */
     .stack { position: relative; min-height: 394px; padding-left: 334px; }
     .stack img { position: absolute; left: 0; bottom: 0; height: 107.6%; width: auto; }
@@ -33,16 +36,6 @@
     .stack li { position: relative; display: flex; flex-direction: column; justify-content: center; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--text-0); }
     .stack li::before { content: ""; position: absolute; right: calc(100% + 12px); top: 50%; width: 36px; height: 1px; background: rgba(140, 170, 215, 0.3); }
     .stack li span { font-size: 14px; font-weight: 400; color: var(--text-1); }
-    .steps { display: flex; flex-direction: column; padding: 20px 22px; border: 1px solid var(--line); border-radius: 10px; background: rgba(148, 180, 255, 0.04); }
-    .steps h3 { font-size: 16.5px; margin: 0; }
-    .steps p { font-size: 14px; line-height: 1.6; color: var(--text-1); }
-    .steps ol { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 8px; margin: 14px 0; }
-    .steps li { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; color: var(--text-1); }
-    .steps li span { min-width: 25px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text-2); }
-    .steps li b { display: block; font-family: var(--font-display); font-size: 14.5px; letter-spacing: 0.02em; color: var(--text-1); }
-    .steps .now { border-color: var(--blue); background: rgba(77, 141, 255, 0.16); }
-    .steps .now span { color: var(--cyan); }
-    .steps .now b { color: var(--text-0); }
     /* 한 장으로 이어진 그림 아래에 네 단계를 같은 폭으로 놓음. 좁은 화면에서는 그림을 넷으로 잘라 단계마다 붙임 */
     .flow img { display: block; width: 100%; height: auto; margin-bottom: 26px; }
     .flow ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -54,24 +47,22 @@
     @media (min-width: 1081px) { .tabs .sol-block { scroll-margin-top: 210px; } }
     /* framework diagram */
     .fw { display: grid; grid-template-columns: 0.85fr 1.4fr 0.85fr; gap: 14px; align-items: stretch; flex: 1; }
-    .fw-col { border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(160deg, rgba(148,180,255,0.05), rgba(148,180,255,0.015)); padding: 14px 10px; display: flex; flex-direction: column; gap: 7px; }
-    .fw-col h3 { font-size: 13px; font-family: var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); margin-bottom: 4px; font-weight: 600; text-align: center; }
-    .fw-item { padding: 7px 6px; border-radius: 8px; border: 1px solid var(--line); background: rgba(148,180,255,0.04); font-size: 13px; color: var(--text-1); flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; }
-    .fw-core { border-color: rgba(77,141,255,0.4); box-shadow: 0 0 40px rgba(31,94,255,0.12) inset; align-items: center; text-align: center; }
-    .fw-core .core-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; }
-    .fw-core .chip-row { justify-content: center; margin: 4px 0; }
-    .fw-twin { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; flex: 1; }
-    .fw-twin .box { border-radius: 12px; border: 1px dashed var(--line-strong); padding: 9px 4px; display: flex; flex-direction: column; justify-content: center; }
-    .fw-twin .box b { display: block; font-size: 12px; color: var(--cyan); font-family: var(--font-mono); margin-bottom: 6px; }
-    .fw-twin .box span { display: block; font-size: 12.5px; color: var(--text-1); padding: 1px 0; }
+    .fw-col { display: flex; flex-direction: column; }
+    .fw-col h3 { margin-bottom: 10px; font-size: 16px; color: var(--text-0); }
+    .fw-item, .fw-twin span { flex: 1; display: flex; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--text-1); }
+    .fw-core { padding: 0 34px; border: solid var(--line); border-width: 0 1px; }
+    .fw-core .core-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .fw-core .chip-row { margin-top: 12px; }
+    .fw-twin { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
+    .fw-twin .box { display: flex; flex-direction: column; }
+    .fw-twin b { margin-bottom: 8px; font-size: 14px; color: var(--cyan); }
     @media (max-width: 1080px) {
-      .svc { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-      .steps ol { grid-template-columns: repeat(3, 1fr); }
+      .svc { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 0; }
       .fw { grid-template-columns: 0.7fr 1.6fr 0.7fr; }
-      .fw-col h3 { font-size: 12px; letter-spacing: 0.02em; }
     }
     @media (max-width: 900px) {
-      .fw { grid-template-columns: minmax(0, 1fr); }
+      .fw { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .fw-core { padding: 0; border: 0; }
     }
     @media (max-width: 680px) {
       .stack { min-height: 0; padding-left: 0; }
@@ -79,7 +70,6 @@
       .stack ul { height: auto; grid-auto-rows: auto; }
       .stack li { padding: 9px 0; font-size: 16px; border-top: 1px solid var(--line); }
       .stack li::before { content: none; }
-      .steps ol { grid-template-columns: minmax(0, 1fr); }
       .fw-twin { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 760px) {
@@ -88,7 +78,7 @@
       .flow li { padding-right: 0; }
       .flow h2 { font-size: 17px; }
       .flow p { font-size: 14.5px; }
-      .flow li::before { content: ""; display: block; aspect-ratio: 300 / 272; max-width: 330px; margin: 0 auto 10px; background: url(assets/section/flow.svg) 0 0 / 400% auto no-repeat; }
+      .flow li::before { content: ""; display: block; aspect-ratio: 300 / 150; max-width: 330px; margin: 0 auto 10px; background: url(assets/section/flow.svg?v=2) 0 0 / 400% auto no-repeat; }
       .flow li:nth-child(2)::before { background-position-x: 33.333%; }
       .flow li:nth-child(3)::before { background-position-x: 66.667%; }
       .flow li:nth-child(4)::before { background-position-x: 100%; }
@@ -131,7 +121,7 @@
 <section class="section" style="padding:8px 0 56px">
   <div class="wrap">
     <div class="flow reveal">
-      <img src="assets/section/flow.svg" width="1200" height="314" alt="" />
+      <img src="assets/section/flow.svg?v=2" width="1200" height="150" alt="" />
       <ul>
         <li><h2>데이터 파운데이션</h2><p>지속적인 분석이 가능한 데이터 체계 설계. 표준화·거버넌스로 데이터의 가용성과 활용성을 극대화합니다.</p></li>
         <li><h2>데이터 인텔리전스</h2><p>탐색·마이닝 기반 인사이트 도출과 LLM 기반 분석 서비스로 다각화된 의사결정을 지원합니다.</p></li>
@@ -154,11 +144,12 @@
 <div class="sol-panels">
 <section class="sol-block" id="data">
   <div class="panel">
-    <div class="cat-head">
-      <h2 class="sol-name">GenAI-Ready 데이터 엔지니어링</h2>
-      <p>데이터 자산화와 파이프라인 최적화.</p>
-    </div>
     <div class="svc">
+      <div class="svc-text">
+        <h2 class="sol-name">GenAI-Ready 데이터 엔지니어링</h2>
+        <p class="sol-tagline">데이터 자산화와 파이프라인 최적화.</p>
+        <p>각 단계는 독립적으로도, 전체 파이프라인으로도 도입할 수 있습니다. 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
+      </div>
       <div class="stack">
         <img src="assets/section/stack-data.svg" width="300" height="424" alt="" />
         <ul>
@@ -169,27 +160,18 @@
           <li>정형·비정형 데이터 통합 및 최적화</li>
         </ul>
       </div>
-      <div class="steps">
-        <h3>3단계로 완성되는 AI 트랜스포메이션</h3>
-        <p class="sol-cat">AI Intelligence Pipeline</p>
-        <ol>
-          <li class="now"><span>01</span><div><b>DATA FOUNDATION</b>확장성과 안정성</div></li>
-          <li><span>02</span><div><b>MODEL INTELLIGENCE</b>정밀도와 신뢰</div></li>
-          <li><span>03</span><div><b>PREDICTIVE VALUE</b>민첩성과 최적화</div></li>
-        </ol>
-        <p>각 단계는 독립적으로도,<br /> 전체 파이프라인으로도 도입할 수 있습니다.<br /> 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="sol-block" id="llm">
   <div class="panel">
-    <div class="cat-head">
-      <h2 class="sol-name">LLM · 파운데이션 모델 최적화</h2>
-      <p>파운데이션 모델로 도메인 특화 지능 구현.</p>
-    </div>
     <div class="svc">
+      <div class="svc-text">
+        <h2 class="sol-name">LLM · 파운데이션 모델 최적화</h2>
+        <p class="sol-tagline">파운데이션 모델로 도메인 특화 지능 구현.</p>
+        <p>각 단계는 독립적으로도, 전체 파이프라인으로도 도입할 수 있습니다. 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
+      </div>
       <div class="stack">
         <img src="assets/section/stack-llm.svg" width="300" height="424" alt="" />
         <ul>
@@ -200,27 +182,18 @@
           <li>온프레미스 LLM 구축<span>데이터 주권 보장</span></li>
         </ul>
       </div>
-      <div class="steps">
-        <h3>3단계로 완성되는 AI 트랜스포메이션</h3>
-        <p class="sol-cat">AI Intelligence Pipeline</p>
-        <ol>
-          <li><span>01</span><div><b>DATA FOUNDATION</b>확장성과 안정성</div></li>
-          <li class="now"><span>02</span><div><b>MODEL INTELLIGENCE</b>정밀도와 신뢰</div></li>
-          <li><span>03</span><div><b>PREDICTIVE VALUE</b>민첩성과 최적화</div></li>
-        </ol>
-        <p>각 단계는 독립적으로도,<br /> 전체 파이프라인으로도 도입할 수 있습니다.<br /> 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="sol-block" id="ml">
   <div class="panel">
-    <div class="cat-head">
-      <h2 class="sol-name">적응형 ML · 예측 분석</h2>
-      <p>리스크를 사전에 관리하는 예측 모델링.</p>
-    </div>
     <div class="svc">
+      <div class="svc-text">
+        <h2 class="sol-name">적응형 ML · 예측 분석</h2>
+        <p class="sol-tagline">리스크를 사전에 관리하는 예측 모델링.</p>
+        <p>각 단계는 독립적으로도, 전체 파이프라인으로도 도입할 수 있습니다. 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
+      </div>
       <div class="stack">
         <img src="assets/section/stack-ml.svg" width="300" height="424" alt="" />
         <ul>
@@ -230,16 +203,6 @@
           <li>자동 재학습(CT)으로 성능 유지</li>
           <li>MLOps 기반 모델 모니터링·배포</li>
         </ul>
-      </div>
-      <div class="steps">
-        <h3>3단계로 완성되는 AI 트랜스포메이션</h3>
-        <p class="sol-cat">AI Intelligence Pipeline</p>
-        <ol>
-          <li><span>01</span><div><b>DATA FOUNDATION</b>확장성과 안정성</div></li>
-          <li><span>02</span><div><b>MODEL INTELLIGENCE</b>정밀도와 신뢰</div></li>
-          <li class="now"><span>03</span><div><b>PREDICTIVE VALUE</b>민첩성과 최적화</div></li>
-        </ol>
-        <p>각 단계는 독립적으로도,<br /> 전체 파이프라인으로도 도입할 수 있습니다.<br /> 현재 데이터 성숙도에 맞는 지점부터 시작하세요.</p>
       </div>
     </div>
   </div>
