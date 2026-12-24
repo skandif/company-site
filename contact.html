@@ -26,46 +26,23 @@
   <style>
     .page-hero { min-height: 48svh; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 26px; align-items: stretch; }
-    /* 좌우 컬럼 높이 정렬: 지도가 남는 높이를 채움 */
-    .contact-left { display: flex; flex-direction: column; }
-    .contact-left .map-wrap { flex: 1; display: flex; flex-direction: column; }
-    .info-card { margin-bottom: 22px; }
-    .info-card .row { display: flex; gap: 16px; align-items: flex-start; padding: 15px 0; border-bottom: 1px dashed rgba(148,180,255,0.1); }
+    .info-card .row { display: flex; gap: 16px; align-items: flex-start; padding: 24px 0; border-bottom: 1px dashed rgba(148,180,255,0.1); }
     .info-card .row:last-child { border-bottom: none; }
     .info-card .ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(140deg, rgba(77,141,255,0.2), rgba(45,217,255,0.08)); border: 1px solid rgba(77,141,255,0.28); flex-shrink: 0; }
     .info-card .ic .material-symbols-outlined { font-size: 20px; }
     .info-card .k { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-2); }
     .info-card .v { font-size: 15.5px; color: var(--text-0); margin-top: 3px; font-weight: 500; }
+    .info-card .v.big { font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; }
+    .info-card p { margin-top: 6px; font-size: 14.5px; color: var(--text-1); }
     .info-card .v a:hover { color: var(--cyan); }
-    /* form */
-    .form-card { padding: 36px 34px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .field { margin-bottom: 16px; }
-    .field label { display: block; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
-    .field input, .field select, .field textarea {
-      width: 100%; padding: 13px 16px; border-radius: 12px;
-      border: 1px solid var(--line); background: rgba(3, 8, 18, 0.55);
-      color: var(--text-0); font-family: var(--font-sans); font-size: 15px;
-      transition: border-color 0.2s, box-shadow 0.2s; outline: none;
-    }
-    .field select option { background: var(--bg-1); }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(77,141,255,0.15);
-    }
-    .field textarea { min-height: 140px; resize: vertical; }
-    .field ::placeholder { color: #55648a; opacity: 1; }
     /* map */
-    .map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); position: relative; }
-    .map-wrap iframe { display: block; width: 100%; flex: 1; min-height: 280px; border: 0; background: var(--bg-1); filter: grayscale(1) invert(0.92) contrast(0.9) hue-rotate(190deg) saturate(2.2); }
+    .map-wrap { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); position: relative; display: flex; flex-direction: column; }
+    .map-wrap iframe { display: block; width: 100%; flex: 1; min-height: 340px; border: 0; background: var(--bg-1); filter: grayscale(1) invert(0.92) contrast(0.9) hue-rotate(190deg) saturate(2.2); }
     .map-links { display: flex; gap: 12px; padding: 16px; border-top: 1px solid var(--line); background: rgba(6,15,31,0.6); }
     .map-links .btn { flex: 1; justify-content: center; padding: 11px 16px; font-size: 14px; }
     /* responsive */
     @media (max-width: 900px) {
       .contact-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .form-card { padding: 28px 22px; }
     }
   </style>
 </head>
@@ -107,93 +84,42 @@
 <section class="section" style="padding-top:30px">
   <div class="wrap">
     <div class="contact-grid">
-      <!-- info -->
-      <div class="contact-left">
-        <div class="card info-card reveal">
-          <div class="row">
-            <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></div>
-            <div>
-              <div class="k">Address</div>
-              <div class="v">경기도 용인시 기흥구 죽전로 7, 하이프라자 802호<br /><span style="color:var(--text-2);font-size:13px">(주)디구루 · DGURU Co., Ltd.</span></div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">call</span></div>
-            <div>
-              <div class="k">Tel / Fax</div>
-              <div class="v"><a href="tel:+82-31-548-4543">031-548-4543</a> <span style="color:var(--text-2)">/ Fax 070-4324-3788</span></div>
-            </div>
-          </div>
-          <div class="row">
-            <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">mail</span></div>
-            <div>
-              <div class="k">Email</div>
-              <div class="v"><a href="mailto:ssh@dataguru.co.kr">ssh@dataguru.co.kr</a></div>
-            </div>
+      <div class="card info-card reveal">
+        <div class="row">
+          <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">mail</span></div>
+          <div>
+            <div class="k">Email</div>
+            <div class="v big"><a href="mailto:ssh@dataguru.co.kr">ssh@dataguru.co.kr</a></div>
+            <p>프로젝트 배경, 보유 데이터, 목표 등을 자유롭게 적어 주세요.</p>
           </div>
         </div>
-        <div class="map-wrap reveal" data-delay="1">
-          <iframe src="https://www.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207&z=16&output=embed" loading="lazy" title="디구루 오시는 길" referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="map-links">
-            <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207" target="_blank" rel="noopener">네이버 지도</a>
-            <a class="btn btn-ghost" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207" target="_blank" rel="noopener">카카오맵</a>
+        <div class="row">
+          <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">call</span></div>
+          <div>
+            <div class="k">Tel</div>
+            <div class="v big"><a href="tel:+82-31-548-4543">031-548-4543</a></div>
+            <p>Fax 070-4324-3788</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="ic"><span class="material-symbols-outlined" aria-hidden="true">location_on</span></div>
+          <div>
+            <div class="k">Address</div>
+            <div class="v">경기도 용인시 기흥구 죽전로 7, 하이프라자 802호<br /><span style="color:var(--text-2);font-size:13px">(주)디구루 · DGURU Co., Ltd.</span></div>
           </div>
         </div>
       </div>
-
-      <!-- form -->
-      <div class="card form-card reveal" data-delay="1">
-        <span class="eyebrow">Project Inquiry</span>
-        <h2 style="font-size:26px;margin:14px 0 26px">무엇을 도와드릴까요?</h2>
-        <form id="inquiry-form">
-          <div class="form-row">
-            <div class="field">
-              <label for="f-name">성함 *</label>
-              <input id="f-name" name="name" type="text" placeholder="홍길동" required />
-            </div>
-            <div class="field">
-              <label for="f-company">회사 / 기관</label>
-              <input id="f-company" name="company" type="text" placeholder="회사명" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="field">
-              <label for="f-email">이메일 *</label>
-              <input id="f-email" name="email" type="email" placeholder="name@company.com" required />
-            </div>
-            <div class="field">
-              <label for="f-phone">연락처</label>
-              <input id="f-phone" name="phone" type="tel" placeholder="010-0000-0000" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-topic">문의 분야</label>
-            <select id="f-topic" name="topic">
-              <option>수요예측 · 시계열 분석</option>
-              <option>고장예지 · 예지정비 (PdM)</option>
-              <option>에너지 예측 · 최적화</option>
-              <option>LLM · RAG · 생성형 AI</option>
-              <option>데이터 플랫폼 구축</option>
-              <option>솔루션 도입 · 기술 데모</option>
-              <option>공공사업 · 조달 문의</option>
-              <option>투자 · 파트너십 문의</option>
-              <option>기타</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="f-msg">문의 내용 *</label>
-            <textarea id="f-msg" name="message" placeholder="프로젝트 배경, 보유 데이터, 목표 등을 자유롭게 적어주세요." required></textarea>
-          </div>
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
-          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">문의 보내기 <span class="arr" aria-hidden="true">→</span></button>
-          <p id="form-status" role="status" aria-live="polite" style="margin-top:14px;font-size:14.5px;line-height:1.6;min-height:1.6em"></p>
-        </form>
+      <div class="map-wrap reveal" data-delay="1">
+        <iframe src="https://www.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207&z=16&output=embed" loading="lazy" title="디구루 오시는 길" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-links">
+          <a class="btn btn-ghost" href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn btn-ghost" href="https://map.kakao.com/?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EA%B8%B0%ED%9D%A5%EA%B5%AC%20%EC%A3%BD%EC%A0%84%EB%A1%9C%207" target="_blank" rel="noopener">카카오맵</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
@@ -230,57 +156,5 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
-<script>
-  // CTA 출처에 따라 문의 분야 프리셀렉트 (?t=demo|roadmap|public)
-  (function () {
-    var map = { demo: "솔루션 도입 · 기술 데모", roadmap: "기타", public: "공공사업 · 조달 문의" };
-    var t = new URLSearchParams(location.search).get("t");
-    if (t && map[t]) {
-      var sel = document.getElementById("f-topic");
-      [...sel.options].forEach(function (o) { if (o.text === map[t]) sel.value = o.value || o.text; });
-    }
-  })();
-
-  document.getElementById("inquiry-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = e.target;
-    var btn = f.querySelector("button[type=submit]");
-    var status = document.getElementById("form-status");
-    if (f._honey.value) return;
-    var subject = "[프로젝트 문의] " + f.topic.value + " / " + f.name.value + (f.company.value ? " (" + f.company.value + ")" : "");
-    var body =
-      "성함: " + f.name.value + "\n" +
-      "회사/기관: " + (f.company.value || "-") + "\n" +
-      "이메일: " + f.email.value + "\n" +
-      "연락처: " + (f.phone.value || "-") + "\n" +
-      "문의 분야: " + f.topic.value + "\n\n" +
-      f.message.value;
-    var setStatus = function (msg, ok) { status.textContent = msg; status.style.color = ok ? "#2dd9ff" : "#ff8a8a"; };
-
-    btn.disabled = true;
-    setStatus("보내는 중입니다...", true);
-    fetch("https://formsubmit.co/ajax/ssh@dataguru.co.kr", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: subject, _template: "table", _captcha: "false",
-        "성함": f.name.value, "회사/기관": f.company.value || "-", email: f.email.value,
-        "연락처": f.phone.value || "-", "문의 분야": f.topic.value, "문의 내용": f.message.value
-      })
-    })
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        if (String(d.success) !== "true") throw new Error(d.message || "send failed");
-        f.reset();
-        setStatus("문의가 접수되었습니다. 확인 후 회신드리겠습니다.", true);
-      })
-      .catch(function () {
-        // 발송 서비스 장애 시 입력 내용이 사라지지 않도록 메일 프로그램으로 넘김
-        setStatus("전송에 실패했습니다. 메일 프로그램으로 연결합니다. 열리지 않으면 ssh@dataguru.co.kr로 직접 보내 주세요.", false);
-        location.href = "mailto:ssh@dataguru.co.kr?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      })
-      .finally(function () { btn.disabled = false; });
-  });
-</script>
 </body>
 </html>
