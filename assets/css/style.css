@@ -602,6 +602,8 @@ html.fonts-loaded .material-symbols-outlined { opacity: 1; }
   padding: 64px 0 36px;
   margin-top: 40px;
 }
+/* 목록형 페이지는 마지막 상자 바로 뒤가 푸터라 여백을 더 둠 */
+.sol-layout + .footer { margin-top: clamp(84px, 9vw, 120px); }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
